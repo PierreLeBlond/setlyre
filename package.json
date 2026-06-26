@@ -1,0 +1,6 @@
+{
+  "type": "module",
+  "dependencies": {
+    "@google-cloud/local-auth": "^3.0.1",
+  }
+}
