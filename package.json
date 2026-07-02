@@ -2,5 +2,6 @@
   "type": "module",
   "dependencies": {
     "@google-cloud/local-auth": "^3.0.1",
+    "node-fetch": "^3.3.2"
   }
 }
