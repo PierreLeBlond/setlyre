@@ -4,12 +4,17 @@ A brassband have several pdf scores on a google drive, for each songs and instru
 The music sheets are stored by song, in a song folder, with individual pdf file per instruments.
 We have to generate for each instruments a single pdf file with all songs by alphabetical order, in two format : A4 and A6 (4 sheets pages in a single pdf page)
 
-
 ## First approach
 
-Using google drive api and [gdrive-downloader](https://github.com/Akianonymus/gdrive-downloader).
+Using the google drive fetch api.
+
+### Authentification
 
 Create a new client from the google cloud auth platform, and add the credentials.json to the project root.
+Add your mail address to allowed test user.
+
+On the first run, your navigator should open for you to select the test user. After that, the token will be cached.
+It will eventually expired, and since we do not handle refresh tokens right now, you should delete the `token.json` file and authentificate again.
 
 ### What the drive should look like
 
@@ -22,4 +27,5 @@ Within each song folder, we extract individual instrument scores from name match
 ### Which pdf tool ?
 
 We first tried pdftk as it is easily installable on arch. Unfortunatly, it can't agregate pdf into 2x2 A6.
-We then tried pdfjam, which can be found under the `texlive-binextra` package on arch. You'll also need the `texlive-latexrecommended` package.
+We then tried pdfjam, which can be found under the `texlive-binextra` package on arch.
+You'll also need the `texlive-latexrecommended` package.
